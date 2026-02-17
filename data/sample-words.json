@@ -1,0 +1,42 @@
+[
+  {
+    "word": "hello",
+    "phonetic": "/həˈloʊ/",
+    "definition": "used as a greeting or to begin a conversation",
+    "example": "Hello, how are you?",
+    "difficulty": 1,
+    "category": "greetings"
+  },
+  {
+    "word": "beautiful", 
+    "phonetic": "/ˈbjuːtɪfəl/",
+    "definition": "pleasing the senses or mind aesthetically",
+    "example": "She has a beautiful voice.",
+    "difficulty": 2,
+    "category": "adjectives"
+  },
+  {
+    "word": "pronunciation",
+    "phonetic": "/prəˌnʌnsiˈeɪʃən/",
+    "definition": "the way in which a word or name is pronounced",
+    "example": "His pronunciation is excellent.",
+    "difficulty": 3,
+    "category": "language"
+  },
+  {
+    "word": "conversation",
+    "phonetic": "/ˌkɑːnvərˈseɪʃən/",
+    "definition": "a talk between two or more people",
+    "example": "We had an interesting conversation.",
+    "difficulty": 2,
+    "category": "communication"
+  },
+  {
+    "word": "practice",
+    "phonetic": "/ˈpræktɪs/",
+    "definition": "the actual application or use of an idea, belief, or method",
+    "example": "Practice makes perfect.",
+    "difficulty": 1,
+    "category": "learning"
+  }
+]

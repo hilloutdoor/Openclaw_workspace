@@ -1,43 +1,57 @@
-# Openclaw Workspace
+# OpenClaw English Learning App
 
-智能工作区 for OpenClaw AI Assistant - 一个功能完整的开发环境，包含技能、工具和自动化功能。
+A comprehensive English learning application similar to "Liulishuo" (流利说), featuring AI-powered pronunciation evaluation, vocabulary learning, and conversational practice.
 
-## 📁 项目结构
+## 🎯 Core Features
+- **Vocabulary Learning**: Spaced repetition system for efficient word memorization
+- **Phrase Practice**: Contextual phrase learning with real-world examples  
+- **AI Conversation**: Interactive dialogue practice with intelligent feedback
+- **Pronunciation Assessment**: Real-time pronunciation accuracy evaluation
+- **Personalized Learning**: Adaptive learning paths based on user progress
 
+## 👥 Complete Development Team
+
+### Core Development Team
+1. **Project Manager** - Project planning and coordination
+2. **Software Architect** - System architecture and technical decisions  
+3. **Frontend Developer** - Web and cross-platform UI development
+4. **Backend Developer** - Server-side logic and API development
+5. **Algorithm Engineer** - Learning algorithms and data processing
+6. **AI Speech Recognition Engineer** - Voice processing and speech analysis
+7. **QA Engineer** - Testing and quality assurance
+
+### Extended Specialist Team
+8. **UI Designer** - User experience and visual design
+9. **Mobile Developer** - Mobile platform optimization and native integration
+10. **Linguistics Research Analyst** - Language content research and quality
+11. **Memory Science Specialist** - Memory science application and learning optimization
+
+## 📁 Project Structure
 ```
-Openclaw_workspace/
-├── docs/              # 项目文档
-├── skills/            # AI 技能模块
-├── tools/             # 开发工具和脚本
-├── tests/             # 测试框架
-├── .vscode/          # VS Code 配置
-└── README.md         # 项目说明
+├── ai-speech/              # AI voice processing modules
+├── backend/                # Backend services and APIs  
+├── frontend/               # Frontend application (React Native)
+├── mobile/                 # Mobile-specific optimizations
+├── ui-design/              # UI/UX design resources and guidelines
+├── linguistics/            # Language research and content models
+├── memory-science/         # Memory science algorithms and research
+├── data/                   # Learning datasets and content
+├── docs/                   # Comprehensive documentation
+├── tests/                  # Testing framework and test cases
+└── package.json           # Project dependencies
 ```
 
-## 👥 软件开发团队
+## 🚀 Getting Started
+1. Clone the repository
+2. Install dependencies: `npm install` 
+3. Configure API keys in `.env` file
+4. Start development server: `npm start`
 
-- **项目经理**: 项目规划和协调
-- **软件架构师**: 系统架构设计  
-- **前端开发工程师**: UI/UX 和开发环境
-- **后端开发工程师**: 核心功能实现
-- **算法工程师**: 智能算法开发
-- **AI语音识别工程师**: 语音交互功能
-- **软件测试工程师**: 质量保证和测试
+## 📄 Documentation
+- [English App Development Plan](docs/ENGLISH_APP_PLAN.md)
+- [Technical Stack Overview](docs/TECH_STACK.md)  
+- [Team Roles and Responsibilities](docs/TEAM_ROLES.md)
+- [UI Design Guidelines](ui-design/design-guidelines.md)
+- [Mobile Performance Optimization](mobile/performance/optimization-guide.md)
 
-## 🚀 快速开始
-
-```bash
-# 克隆项目
-git clone https://github.com/hilloutdoor/Openclaw_workspace.git
-
-# 安装依赖
-cd Openclaw_workspace
-pip install -r requirements.txt
-
-# 运行项目管理工具
-python tools/project_manager.py --help
-```
-
-## 📄 许可证
-
-MIT License - 查看 [LICENSE](LICENSE) 文件了解详情。
+Built with ❤️ by the OpenClaw Software Development Team

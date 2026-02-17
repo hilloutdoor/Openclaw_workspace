@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "word": "hello",
+    "phonetic": "/həˈloʊ/",
+    "meaning": "你好",
+    "example": "Hello, how are you?",
+    "difficulty": 1
+  },
+  {
+    "id": 2,
+    "word": "world",
+    "phonetic": "/wɜːrld/",
+    "meaning": "世界",
+    "example": "Hello world!",
+    "difficulty": 1
+  },
+  {
+    "id": 3,
+    "word": "pronunciation",
+    "phonetic": "/prəˌnʌnsiˈeɪʃn/",
+    "meaning": "发音",
+    "example": "Your pronunciation is very good.",
+    "difficulty": 3
+  },
+  {
+    "id": 4,
+    "word": "practice",
+    "phonetic": "/ˈpræktɪs/",
+    "meaning": "练习",
+    "example": "Practice makes perfect.",
+    "difficulty": 2
+  },
+  {
+    "id": 5,
+    "word": "excellent",
+    "phonetic": "/ˈeksələnt/",
+    "meaning": "优秀的",
+    "example": "Your English is excellent!",
+    "difficulty": 2
+  }
+]

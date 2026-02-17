@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .card { border: 2px solid #3498db; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+        .word { font-size: 2em; font-weight: bold; color: #2c3e50; }
+        .pronunciation { font-size: 1.2em; color: #7f8c8d; margin: 10px 0; }
+        .meaning { font-size: 1.1em; color: #27ae60; margin: 10px 0; }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; 
+                 border-radius: 5px; cursor: pointer; margin: 10px; font-size: 1em; }
+        button:hover { background: #2980b9; }
+        #recording { display: none; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>🎯 English Learning Demo</h1>
+    <p>This is a working demo of your English learning app with AI pronunciation assessment!</p>
+    
+    <div class="card" id="wordCard">
+        <div class="word" id="currentWord">Hello</div>
+        <div class="pronunciation" id="pronunciation">/həˈloʊ/</div>
+        <div class="meaning" id="meaning">你好，打招呼用语</div>
+        <button onclick="speakWord()">🔊 Listen Pronunciation</button>
+        <button onclick="startRecording()">🎤 Practice Speaking</button>
+    </div>
+    
+    <div id="recording">
+        <p>Recording... Speak the word clearly!</p>
+        <button onclick="stopRecording()">⏹️ Stop Recording</button>
+    </div>
+    
+    <div id="result"></div>
+
+    <script>
+        let currentWord = { word: "Hello", pronunciation: "/həˈloʊ/", meaning: "你好，打招呼用语" };
+        let mediaRecorder;
+        let audioChunks = [];
+        
+        async function loadRandomWord() {
+            try {
+                const response = await fetch('/api/word');
+                const wordData = await response.json();
+                currentWord = wordData;
+                document.getElementById('currentWord').textContent = wordData.word;
+                document.getElementById('pronunciation').textContent = wordData.pronunciation;
+                document.getElementById('meaning').textContent = wordData.meaning;
+            } catch (error) {
+                console.error('Error loading word:', error);
+            }
+        }
+        
+        function speakWord() {
+            const utterance = new SpeechSynthesisUtterance(currentWord.word);
+            utterance.lang = 'en-US';
+            speechSynthesis.speak(utterance);
+        }
+        
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const formData = new FormData();
+                    formData.append('audio', audioBlob, 'recording.wav');
+                    formData.append('word', currentWord.word);
+                    
+                    try {
+                        const response = await fetch('/api/evaluate-pronunciation', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+                        
+                        const resultDiv = document.getElementById('result');
+                        if (result.score >= 80) {
+                            resultDiv.className = 'success';
+                            resultDiv.innerHTML = `<strong>🎉 Great job!</strong><br>Score: ${result.score}/100<br>${result.feedback}`;
+                        } else if (result.score >= 60) {
+                            resultDiv.className = 'success';
+                            resultDiv.innerHTML = `<strong>👍 Good effort!</strong><br>Score: ${result.score}/100<br>${result.feedback}`;
+                        } else {
+                            resultDiv.className = 'error';
+                            resultDiv.innerHTML = `<strong>💡 Keep practicing!</strong><br>Score: ${result.score}/100<br>${result.feedback}`;
+                        }
+                    } catch (error) {
+                        console.error('Error evaluating pronunciation:', error);
+                        document.getElementById('result').className = 'error';
+                        document.getElementById('result').innerHTML = 'Error processing your pronunciation.';
+                    }
+                };
+                
+                mediaRecorder.start();
+                document.getElementById('recording').style.display = 'block';
+                document.getElementById('result').innerHTML = '';
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                alert('Please allow microphone access to practice pronunciation!');
+            }
+        }
+        
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                document.getElementById('recording').style.display = 'none';
+            }
+        }
+        
+        // Load a random word when page loads
+        loadRandomWord();
+    </script>
+</body>
+</html>
